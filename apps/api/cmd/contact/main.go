@@ -61,6 +61,8 @@ func newHandler(ctx context.Context, logger *slog.Logger) (*contact.Handler, err
 	}
 	if secret := os.Getenv("TURNSTILE_SECRET_KEY"); secret != "" {
 		h.Verifier = contact.NewTurnstileVerifier(secret)
+	} else {
+		logger.Warn("TURNSTILE_SECRET_KEY is not set: bot verification is disabled")
 	}
 	return h, nil
 }
