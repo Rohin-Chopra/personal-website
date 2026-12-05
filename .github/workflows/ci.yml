@@ -171,6 +171,7 @@ jobs:
             echo "distribution=$(pulumi stack output distributionId -s production)"
             echo "api_url=$(pulumi stack output apiUrl -s production)"
             echo "api_key=$api_key"
+            echo "turnstile_site_key=$(pulumi stack output turnstileSiteKey -s production)"
           } >> "$GITHUB_OUTPUT"
 
       - name: Build site
@@ -178,6 +179,7 @@ jobs:
         env:
           VITE_API_URL: ${{ steps.stack.outputs.api_url }}
           VITE_API_KEY: ${{ steps.stack.outputs.api_key }}
+          VITE_TURNSTILE_SITE_KEY: ${{ steps.stack.outputs.turnstile_site_key }}
 
       - name: Upload to S3
         working-directory: apps/web/dist/client

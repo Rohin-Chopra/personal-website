@@ -24,6 +24,17 @@ const web = createWeb({
   apiOrigin: `https://${apiDomain}`,
 });
 
+// Cloudflare Turnstile: the site key is public (baked into the build), the
+// secret goes to the Lambda. Set both or neither: a secret without a site key
+// would reject every submission, since the form would never send a token.
+const turnstileSiteKey = config.get("turnstileSiteKey") ?? "";
+const turnstileSecretKey = config.getSecret("turnstileSecretKey");
+if (Boolean(turnstileSiteKey) !== Boolean(turnstileSecretKey)) {
+  throw new Error(
+    "Set both turnstileSiteKey and turnstileSecretKey (secret) Pulumi config, or neither",
+  );
+}
+
 // Off until the old Terraform-managed API (which owns api.<domain>) is removed.
 const api = config.getBoolean("contactApiEnabled")
   ? createApi({
@@ -34,7 +45,7 @@ const api = config.getBoolean("contactApiEnabled")
       noReplyEmail: config.get("noReplyEmail") ?? `no-reply@${domain}`,
       alarmEmail:
         config.getSecret("alarmEmail") ?? config.requireSecret("adminEmail"),
-      turnstileSecretKey: config.getSecret("turnstileSecretKey"),
+      turnstileSecretKey,
       lambdaBinaryPath: new URL(
         "../../apps/api/dist/bootstrap",
         import.meta.url,
@@ -51,3 +62,4 @@ export const distributionId = web.distribution.id;
 export const distributionDomain = web.distribution.domainName;
 export const apiUrl = api?.url ?? `https://${apiDomain}`;
 export const apiKey = api?.apiKey ?? pulumi.secret("");
+export { turnstileSiteKey };

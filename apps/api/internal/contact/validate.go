@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"regexp"
 	"strings"
+	"unicode"
 	"unicode/utf8"
 )
 
@@ -98,6 +99,14 @@ func ParseRequest(body []byte) (Request, error) {
 		case n > r.max:
 			fields = append(fields, FieldError{Field: r.field, Message: fmt.Sprintf("Must be at most %d characters", r.max)})
 		}
+	}
+	if strings.ContainsFunc(req.Name, unicode.IsControl) {
+		fields = append(fields, FieldError{Field: "name", Message: "Name contains invalid characters"})
+	}
+	if strings.ContainsFunc(req.Message, func(r rune) bool {
+		return r != '\n' && r != '\r' && r != '\t' && unicode.IsControl(r)
+	}) {
+		fields = append(fields, FieldError{Field: "message", Message: "Message contains invalid characters"})
 	}
 	if req.Email != "" && !isEmail(req.Email) {
 		fields = append(fields, FieldError{Field: "email", Message: "Please enter a valid email"})

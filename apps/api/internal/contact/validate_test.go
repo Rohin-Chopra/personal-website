@@ -47,6 +47,16 @@ func TestParseRequest(t *testing.T) {
 			wantFields: []string{"email"},
 		},
 		{
+			name:       "control characters",
+			body:       `{"name":"A\r\nB","email":"a@b.co","message":"line one\r\n\tline two\u0000"}`,
+			wantFields: []string{"name", "message"},
+		},
+		{
+			name: "multi-line message is fine",
+			body: `{"name":"A","email":"a@b.co","message":"line one\r\n\tline two"}`,
+			want: Request{Name: "A", Email: "a@b.co", Message: "line one\r\n\tline two"},
+		},
+		{
 			name:       "too long",
 			body:       `{"name":"` + strings.Repeat("a", 101) + `","email":"a@b.co","message":"` + strings.Repeat("m", 5001) + `"}`,
 			wantFields: []string{"name", "message"},
