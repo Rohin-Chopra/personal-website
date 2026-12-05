@@ -28,6 +28,14 @@ export const certifications = [
     image: "/img/aws-certified-cloud-practitioner.webp",
   },
   {
+    name: "Apollo Graph Developer – Professional",
+    image: "/img/apollo-graph-developer-professional.svg",
+  },
+  {
+    name: "Apollo Graph Developer – Associate",
+    image: "/img/apollo-graph-developer-associate.svg",
+  },
+  {
     name: "HashiCorp Certified: Terraform Associate (003)",
     image: "/img/hashicorp-certified-terraform-associate-003.webp",
   },
