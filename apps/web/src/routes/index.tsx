@@ -147,7 +147,7 @@ function HomePage() {
               {String(certifications.length).padStart(2, "0")} credentials
             </span>
           </h3>
-          <ul className="grid grid-cols-3 gap-px border border-line bg-line sm:grid-cols-5 lg:grid-cols-9">
+          <ul className="grid grid-cols-3 gap-px border border-line bg-line sm:grid-cols-4 lg:grid-cols-11">
             {certifications.map((cert) => (
               <li
                 key={cert.name}
