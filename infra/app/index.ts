@@ -35,7 +35,7 @@ if (Boolean(turnstileSiteKey) !== Boolean(turnstileSecretKey)) {
   );
 }
 
-// Off until the old Terraform-managed API (which owns api.<domain>) is removed.
+// Off: the site no longer has a contact form (the WAF alone cost ~US$6/month).
 const api = config.getBoolean("contactApiEnabled")
   ? createApi({
       domain: apiDomain,
