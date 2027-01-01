@@ -3,7 +3,6 @@ import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
 
 import { ArchitectureFigure } from "@/components/architecture-figure";
-import { ContactForm } from "@/components/contact-form";
 import { PostList } from "@/components/post-list";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
@@ -180,25 +179,20 @@ function HomePage() {
             <span>Contact</span>
           </p>
         </div>
-        <div className="mt-6 grid gap-14 lg:grid-cols-[5fr_6fr] lg:gap-20">
-          <div>
-            <h2
-              id="contact-heading"
-              className="font-display text-6xl leading-[0.92] sm:text-8xl"
-            >
-              Let&apos;s
-              <br />
-              <em className="font-wonk text-accent">talk.</em>
-            </h2>
-            <p className="mt-6 max-w-sm text-lg leading-relaxed text-muted">
-              Got a question, an idea or a role you think I&apos;d be a good fit
-              for? Send me a message and I&apos;ll get back to you.
-            </p>
-            <SocialLinks className="mt-6 -ml-2.5" />
-          </div>
-          <div className="bg-grid border border-line bg-surface p-6 sm:p-10">
-            <ContactForm />
-          </div>
+        <div className="mt-6">
+          <h2
+            id="contact-heading"
+            className="font-display text-6xl leading-[0.92] sm:text-8xl"
+          >
+            Let&apos;s
+            <br />
+            <em className="font-wonk text-accent">talk.</em>
+          </h2>
+          <p className="mt-6 max-w-sm text-lg leading-relaxed text-muted">
+            Got a question, an idea or a role you think I&apos;d be a good fit
+            for? Message me on LinkedIn and I&apos;ll get back to you.
+          </p>
+          <SocialLinks className="mt-6 -ml-2.5" />
         </div>
       </section>
     </>

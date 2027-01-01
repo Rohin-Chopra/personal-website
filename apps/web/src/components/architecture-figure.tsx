@@ -1,6 +1,6 @@
 /**
- * Fig. 1: the real route a page view and a contact message take through the
- * infrastructure in `infra/app`. Signals travel along the wires with SMIL
+ * Fig. 1: the real route a page view takes through the infrastructure in
+ * `infra/app`. Signals travel along the wires with SMIL
  * `animateMotion`, so it animates without any JavaScript (and is hidden when
  * the visitor prefers reduced motion, see `.signal` in app.css).
  */
@@ -19,8 +19,6 @@ type Edge = {
   label?: string;
   lx?: number;
   ly?: number;
-  /** The contact branch is drawn dashed. */
-  dashed?: boolean;
 };
 
 type Layout = {
@@ -39,9 +37,6 @@ const NODES = {
   dns: { title: "Route 53", note: "rohinchopra.com" },
   cdn: { title: "CloudFront", note: "edge · cache" },
   s3: { title: "S3", note: "prerendered html" },
-  api: { title: "API Gateway", note: "key + rate limit" },
-  fn: { title: "Lambda", note: "go · arm64" },
-  ses: { title: "SES", note: "→ my inbox" },
 } as const;
 
 const node = (
@@ -53,7 +48,7 @@ const node = (
 
 const WIDE: Layout = {
   width: 1000,
-  height: 270,
+  height: 120,
   boxW: 160,
   boxH: 58,
   nodes: [
@@ -61,63 +56,35 @@ const WIDE: Layout = {
     node("dns", 360, 80),
     node("cdn", 620, 80),
     node("s3", 880, 80),
-    node("api", 360, 210),
-    node("fn", 620, 210),
-    node("ses", 880, 210),
   ],
   edges: [
     { d: "M180 80 H280", label: "resolve", lx: 230, ly: 70 },
     { d: "M440 80 H540", label: "alias", lx: 490, ly: 70 },
     { d: "M700 80 H800", label: "oac", lx: 750, ly: 70 },
-    {
-      d: "M100 109 V210 H280",
-      label: "post /contact",
-      lx: 190,
-      ly: 200,
-      dashed: true,
-    },
-    { d: "M440 210 H540", label: "invoke", lx: 490, ly: 200 },
-    { d: "M700 210 H800", label: "send", lx: 750, ly: 200 },
   ],
   routes: [
     { d: "M180 80 H800", dur: "2.6s", begin: "0s" },
     { d: "M180 80 H800", dur: "2.6s", begin: "1.3s", reverse: true },
-    { d: "M100 109 V210 H800", dur: "3.4s", begin: "0.6s" },
   ],
 };
 
 const NARROW: Layout = {
   width: 360,
-  height: 470,
+  height: 460,
   boxW: 150,
   boxH: 56,
   nodes: [
     node("you", 180, 40, true),
-    node("dns", 95, 175),
-    node("cdn", 95, 300),
-    node("s3", 95, 425),
-    node("api", 265, 175),
-    node("fn", 265, 300),
-    node("ses", 265, 425),
+    node("dns", 180, 165),
+    node("cdn", 180, 290),
+    node("s3", 180, 415),
   ],
   edges: [
-    { d: "M150 68 V105 H95 V147" },
-    {
-      d: "M210 68 V105 H265 V147",
-      label: "post",
-      lx: 272,
-      ly: 132,
-      dashed: true,
-    },
-    { d: "M95 203 V272", label: "alias", lx: 102, ly: 242 },
-    { d: "M95 328 V397", label: "oac", lx: 102, ly: 367 },
-    { d: "M265 203 V272", label: "invoke", lx: 272, ly: 242 },
-    { d: "M265 328 V397", label: "send", lx: 272, ly: 367 },
+    { d: "M180 68 V137", label: "resolve", lx: 187, ly: 107 },
+    { d: "M180 193 V262", label: "alias", lx: 187, ly: 232 },
+    { d: "M180 318 V387", label: "oac", lx: 187, ly: 357 },
   ],
-  routes: [
-    { d: "M150 68 V105 H95 V397", dur: "2.8s", begin: "0s" },
-    { d: "M210 68 V105 H265 V397", dur: "3.4s", begin: "0.9s" },
-  ],
+  routes: [{ d: "M180 68 V387", dur: "2.8s", begin: "0s" }],
 };
 
 const Diagram = ({
@@ -139,8 +106,7 @@ const Diagram = ({
     >
       <title id={`${idPrefix}-title`}>
         A page request travels from your browser through Route 53 and CloudFront
-        to S3. The contact form posts through API Gateway to a Go Lambda
-        function, which forwards it to me with SES.
+        to S3.
       </title>
 
       {routes.map((route, i) => (
@@ -149,11 +115,7 @@ const Diagram = ({
 
       <g className="fill-none stroke-ink" strokeWidth={1.1}>
         {edges.map((edge, i) => (
-          <path
-            key={i}
-            d={edge.d}
-            strokeDasharray={edge.dashed ? "4 4" : undefined}
-          />
+          <path key={i} d={edge.d} />
         ))}
       </g>
 
@@ -267,9 +229,8 @@ export const ArchitectureFigure = () => (
     <figcaption className="mt-4 flex flex-col gap-1 text-sm text-muted sm:flex-row sm:gap-6">
       <span className="label shrink-0 pt-0.5 text-ink">Fig. 1</span>
       <span className="max-w-2xl">
-        The route this page took to reach you, and the one your message takes to
-        reach me. Every box is real, and all of it is defined in Pulumi in this
-        site&apos;s repo.
+        The route this page took to reach you. Every box is real, and all of it
+        is defined in Pulumi in this site&apos;s repo.
       </span>
     </figcaption>
   </figure>

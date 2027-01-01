@@ -54,7 +54,7 @@ pnpm install
 pnpm --filter web dev        # http://localhost:3000
 ```
 
-The site works without the contact API. To point the form at one, copy `apps/web/.env.example` to `apps/web/.env.local`.
+The contact API is switched off and the site has no contact form; its code is kept so it can be brought back. To point the form at one, copy `apps/web/.env.example` to `apps/web/.env.local`.
 
 ## Scripts
 
